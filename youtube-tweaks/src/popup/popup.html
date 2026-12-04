@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Tweaks</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon-32.png" alt="" width="24" height="24">
+    <h1>YouTube Tweaks</h1>
+  </header>
+
+  <div id="permission" class="banner" hidden>
+    <span>The extension needs access to youtube.com.</span>
+    <button id="grant" type="button">Allow</button>
+  </div>
+
+  <main>
+    <section>
+      <label class="row toggle">
+        <span>Show dislike count</span>
+        <input type="checkbox" data-key="dislikes">
+      </label>
+    </section>
+
+    <section>
+      <label class="row toggle">
+        <span>Custom videos per row</span>
+        <input type="checkbox" data-key="gridEnabled">
+      </label>
+      <div class="row slider" data-depends="gridEnabled">
+        <span>Videos per row</span>
+        <input type="range" data-key="videosPerRow">
+        <output data-for="videosPerRow"></output>
+      </div>
+    </section>
+
+    <section>
+      <div class="row slider">
+        <span>Font size</span>
+        <input type="range" data-key="fontScale">
+        <output data-for="fontScale" data-suffix="%"></output>
+      </div>
+    </section>
+
+    <section>
+      <label class="row toggle">
+        <span>Hide Shorts on Home</span>
+        <input type="checkbox" data-key="hideShorts">
+      </label>
+    </section>
+
+    <section id="adblock-section" hidden>
+      <label class="row toggle">
+        <span>Block ads</span>
+        <input type="checkbox" data-key="adblock">
+      </label>
+      <p class="hint" id="adblock-hint" hidden>Reload YouTube to apply.</p>
+    </section>
+  </main>
+
+  <footer>
+    <button id="reset" type="button">Reset to defaults</button>
+    <a href="https://returnyoutubedislike.com" target="_blank" rel="noopener">Dislikes by Return YouTube Dislike</a>
+  </footer>
+
+  <script src="../defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

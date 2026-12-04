@@ -1,0 +1,11 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Private CRX signing key: never commit.
+keys/
+*.pem
+
+# Build output (regenerate with npm run build)
+build/

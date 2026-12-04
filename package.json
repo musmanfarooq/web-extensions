@@ -1,0 +1,11 @@
+{
+  "name": "web-extensions",
+  "private": true,
+  "description": "Monorepo for Chrome and Firefox web extensions.",
+  "scripts": {
+    "build": "npm run build:popup-shield && npm run build:youtube-tweaks",
+    "build:popup-shield": "npm --prefix popup-shield run build",
+    "build:youtube-tweaks": "npm --prefix youtube-tweaks run build",
+    "test": "npm --prefix popup-shield test"
+  }
+}

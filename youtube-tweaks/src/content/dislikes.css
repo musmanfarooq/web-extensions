@@ -1,0 +1,15 @@
+/* Dislike count. Declared in the manifest, so it survives YouTube re-rendering the button. */
+
+/* YouTube gives the icon-only dislike button a fixed width; let it grow to fit the count. */
+button:has(> .ytt-dislike-count) {
+  width: auto !important;
+  min-width: max-content !important;
+  overflow: visible !important;
+}
+
+.ytt-dislike-count {
+  display: inline-block !important;
+  margin-left: 6px;
+  white-space: nowrap;
+  overflow: visible !important;
+}

@@ -1,0 +1,144 @@
+:root {
+  --bg: #f3f4f8;
+  --card: #ffffff;
+  --border: #e3e5ee;
+  --text: #1b1d26;
+  --muted: #6b7083;
+  --accent: #5b5bf0;
+  --accent-hover: #4a4ae0;
+  --ok: #1f9d55;
+  --danger: #d93a3a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121318;
+    --card: #1b1d25;
+    --border: #2e313d;
+    --text: #eef0f6;
+    --muted: #9aa0b4;
+    --accent: #7272ff;
+    --accent-hover: #8585ff;
+    --ok: #3ccf7c;
+    --danger: #ff6b6b;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* No animations until the first render, so switches don't slide on open. */
+.preload *, .preload *::after { transition: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 48px; }
+
+.page-head { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+.page-head h1 { margin: 0; font-size: 22px; }
+.sub { margin: 2px 0 0; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.card h2 { font-size: 16px; margin: 0 0 10px; }
+.count { color: var(--muted); font-weight: 500; font-size: 13px; }
+.hint { color: var(--muted); margin: 0 0 12px; font-size: 13px; }
+code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+
+.setting {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 12px 0; cursor: pointer;
+}
+.setting + .setting { border-top: 1px solid var(--border); }
+.setting-title { font-weight: 600; }
+.setting-desc { color: var(--muted); font-size: 13px; }
+
+.toggle {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 42px; height: 24px; border-radius: 999px; background: #b7bbc8; position: relative; cursor: pointer;
+  transition: background .15s; margin: 0;
+}
+.toggle::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s;
+}
+.toggle:checked { background: var(--accent); }
+.toggle:checked::after { transform: translateX(18px); }
+.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  font: inherit; font-weight: 550; padding: 8px 14px; border-radius: 9px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: #fff; white-space: nowrap;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.btn.secondary:hover { background: var(--bg); }
+.btn.danger { background: transparent; color: var(--danger); border-color: var(--border); }
+.btn.danger:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
+
+.add-row { display: flex; gap: 8px; }
+input[type="text"], input[type="search"] {
+  flex: 1; font: inherit; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); min-width: 0;
+}
+input[type="text"]:focus, input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+#filter { width: 100%; margin-top: 12px; }
+
+.allow-list { list-style: none; padding: 0; margin: 12px 0 0; max-height: 360px; overflow-y: auto; }
+.allow-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 10px; border-radius: 8px;
+}
+.allow-list li:hover { background: var(--bg); }
+.allow-list .domain { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; }
+.remove {
+  border: none; background: none; color: var(--muted); cursor: pointer; font: inherit; font-size: 13px;
+  padding: 2px 8px; border-radius: 6px;
+}
+.remove:hover { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+
+.row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.empty { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+.error { color: var(--danger); font-size: 13px; margin: 6px 0 0; }
+.ok { color: var(--ok); font-size: 13px; margin: 8px 0 0; }
+
+.shortcuts { list-style: none; padding: 0; margin: 0 0 8px; }
+.shortcuts li { display: flex; justify-content: space-between; padding: 6px 0; }
+.shortcuts li + li { border-top: 1px solid var(--border); }
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px;
+  background: var(--bg); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px;
+}
+a { color: var(--accent); }
+
+.banner {
+  display: flex; gap: 16px; align-items: center; justify-content: space-between;
+  background: color-mix(in srgb, var(--danger) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  border-radius: 14px; padding: 14px 18px; margin-bottom: 16px;
+}
+.banner p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+.foot { color: var(--muted); font-size: 12.5px; text-align: center; }
+
+/* ---- Compact version inside the toolbar panel (options.html?embed) ---- */
+.embed body { font-size: 13px; }
+.embed main { max-width: none; padding: 10px 10px 14px; }
+.embed .page-head, .embed .foot { display: none; }
+.embed .card { padding: 12px 14px; margin-bottom: 10px; border-radius: 12px; }
+.embed .card h2 { font-size: 14px; margin-bottom: 6px; }
+.embed .setting { gap: 12px; padding: 9px 0; }
+.embed .setting-desc, .embed .hint { font-size: 12px; }
+.embed .banner { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; }
+.embed .btn { padding: 7px 11px; font-size: 12.5px; }
+.embed input[type="text"], .embed input[type="search"] { padding: 7px 10px; }
+.embed .allow-list { max-height: 220px; }
+.embed .row-actions { gap: 6px; }

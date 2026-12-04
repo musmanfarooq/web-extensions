@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Popup Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="preload">
+  <div class="view" id="mainView">
+  <header class="top">
+    <img class="logo" src="../icons/icon-32.png" alt="" width="22" height="22">
+    <h1>Popup Shield</h1>
+    <label class="switch" title="Turn protection on or off everywhere">
+      <input type="checkbox" id="enabled" role="switch" aria-label="Protection enabled">
+      <span class="slider" aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <div class="perm-banner" id="permBanner" hidden>
+    <strong>Website access is off.</strong>
+    Popup Shield can't block anything until you allow it.
+    <button id="grantPerm" class="btn">Allow access to all websites</button>
+  </div>
+
+  <section class="site" id="siteCard">
+    <div class="site-row">
+      <div class="site-info">
+        <div class="site-name" id="siteName">—</div>
+        <div class="site-status" id="siteStatus"></div>
+      </div>
+      <div class="tab-count" id="tabCountWrap" title="Popups blocked on this tab since it loaded">
+        <span id="tabCount">0</span>
+        <small>this page</small>
+      </div>
+    </div>
+    <div class="site-actions">
+      <button id="toggleSite" class="btn"></button>
+      <button id="reload" class="btn ghost" hidden>Reload to apply</button>
+    </div>
+  </section>
+
+  <section class="history">
+    <div class="section-head">
+      <h2>Blocked popups <span class="cap" id="historyCap">0 / 10</span></h2>
+      <button id="clearHistory" class="link-btn" hidden>Clear all</button>
+    </div>
+    <ul id="historyList" class="history-list"></ul>
+    <p id="historyEmpty" class="empty">Nothing blocked yet. Blocked popups show up here so you can open them if you need them.</p>
+  </section>
+
+  <footer class="bottom">
+    <span id="total" class="total"></span>
+    <button id="openOptions" class="link-btn">Settings &amp; allowlist</button>
+  </footer>
+  </div>
+
+  <!-- Settings open inside the panel: the same settings page, in compact form. -->
+  <div class="view settings-view" id="settingsView" hidden>
+    <header class="top sub-top">
+      <button id="backBtn" class="icon-btn back" title="Back" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h1>Settings</h1>
+      <button id="optionsTab" class="icon-btn" title="Open settings in a full tab" aria-label="Open settings in a full tab">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </button>
+    </header>
+    <iframe id="settingsFrame" title="Settings"></iframe>
+  </div>
+
+  <template id="historyItem">
+    <li class="item">
+      <div class="item-main">
+        <div class="item-url"></div>
+        <div class="item-meta"></div>
+      </div>
+      <div class="item-actions">
+        <button class="icon-btn open" title="Open in new tab" aria-label="Open in new tab">
+          <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </button>
+        <button class="icon-btn copy" title="Copy link" aria-label="Copy link">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+        </button>
+        <button class="icon-btn remove" title="Remove from history" aria-label="Remove from history">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </li>
+  </template>
+
+  <script src="../shared/sites.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

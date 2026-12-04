@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popup Shield — Settings</title>
+  <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="options.css">
+  <script src="embed-mode.js"></script>
+</head>
+<body class="preload">
+  <main>
+    <header class="page-head">
+      <img src="../icons/icon-48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Popup Shield</h1>
+        <p class="sub">Free, open-source popup blocker. No account, no tracking — everything stays on this device.</p>
+      </div>
+    </header>
+
+    <div id="permissionBanner" class="banner" hidden>
+      <div>
+        <strong>Popup Shield needs access to websites to block popups.</strong>
+        <p>Without it, nothing gets blocked. Click to grant access to all sites.</p>
+      </div>
+      <button id="grantPermission" class="btn">Grant access</button>
+    </div>
+
+    <section class="card">
+      <h2>Protection</h2>
+      <label class="setting">
+        <div>
+          <div class="setting-title">Block popups</div>
+          <div class="setting-desc">Master switch. When off, nothing is blocked on any site.</div>
+        </div>
+        <input type="checkbox" class="toggle" data-setting="enabled">
+      </label>
+      <label class="setting">
+        <div>
+          <div class="setting-title">Show a notice when a popup is blocked</div>
+          <div class="setting-desc">A small card in the corner of the page with <em>Open it</em> and <em>Always allow this site</em> buttons.</div>
+        </div>
+        <input type="checkbox" class="toggle" data-setting="showToast">
+      </label>
+      <label class="setting">
+        <div>
+          <div class="setting-title">Strict mode</div>
+          <div class="setting-desc">
+            Also block links that open <em>another website</em> in a new tab, even when you click them yourself.
+            Catches invisible "click anywhere" ad overlays. Ctrl/⌘-click, middle-click and right-click → "Open in new tab" still work.
+          </div>
+        </div>
+        <input type="checkbox" class="toggle" data-setting="strictMode">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 id="allowedSites">Allowed sites <span class="count" id="allowCount"></span></h2>
+      <p class="hint">Popups are never blocked on these sites or their subdomains. Adding <code>example.com</code> also covers <code>mail.example.com</code>.</p>
+      <form id="addForm" class="add-row" autocomplete="off">
+        <input id="addInput" type="text" placeholder="example.com or https://example.com/page" spellcheck="false" aria-label="Site to allow">
+        <button class="btn" type="submit">Add site</button>
+      </form>
+      <p id="addError" class="error" hidden></p>
+      <input id="filter" type="search" placeholder="Filter allowed sites…" aria-label="Filter allowed sites" hidden>
+      <ul id="allowList" class="allow-list"></ul>
+      <p id="allowEmpty" class="empty">No sites allowed yet. Popups are blocked everywhere.</p>
+      <div class="row-actions">
+        <button id="exportBtn" class="btn secondary" type="button">Export list</button>
+        <button id="importBtn" class="btn secondary" type="button">Import list</button>
+        <input id="importFile" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+        <button id="clearAllow" class="btn danger" type="button">Remove all</button>
+      </div>
+      <p id="importMsg" class="ok" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Blocked popup history</h2>
+      <p class="hint">
+        The last <strong>10</strong> blocked popups are kept so you can open them from the toolbar button.
+        Older entries drop off automatically. Popups blocked in private/incognito windows are never saved.
+      </p>
+      <div class="row-actions">
+        <button id="clearHistory" class="btn secondary" type="button">Clear history</button>
+        <span id="historyMsg" class="ok" hidden>History cleared.</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Statistics</h2>
+      <p><strong id="totalBlocked">0</strong> popups blocked <span id="since"></span></p>
+      <div class="row-actions">
+        <button id="resetStats" class="btn secondary" type="button">Reset counter</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Keyboard shortcuts</h2>
+      <ul id="shortcuts" class="shortcuts"></ul>
+      <p class="hint" id="shortcutHint"></p>
+    </section>
+
+    <footer class="foot">
+      <p>Popup Shield is open source (MIT). It makes no network requests and collects no data.</p>
+    </footer>
+  </main>
+
+  <script src="../shared/sites.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
