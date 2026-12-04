@@ -9,6 +9,9 @@
   <header>
     <img src="../icons/icon-32.png" alt="" width="24" height="24">
     <h1>YouTube Tweaks</h1>
+    <label class="toggle master" title="Turn the whole extension on or off">
+      <input type="checkbox" data-key="enabled" aria-label="Enable YouTube Tweaks">
+    </label>
   </header>
 
   <div id="permission" class="banner" hidden>
@@ -16,7 +19,7 @@
     <button id="grant" type="button">Allow</button>
   </div>
 
-  <main>
+  <main id="features">
     <section>
       <label class="row toggle">
         <span>Show dislike count</span>
@@ -42,6 +45,15 @@
         <input type="range" data-key="fontScale">
         <output data-for="fontScale" data-suffix="%"></output>
       </div>
+    </section>
+
+    <section>
+      <div class="row slider">
+        <span>Watch sidebar size</span>
+        <input type="range" data-key="sidebarScale">
+        <output data-for="sidebarScale" data-suffix="%"></output>
+      </div>
+      <p class="hint">Smaller sidebar = bigger video.</p>
     </section>
 
     <section>

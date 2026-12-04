@@ -151,8 +151,9 @@
   }
 
   YTT.onSettings((s) => {
-    if (enabled === s.dislikes) return;
-    enabled = s.dislikes;
+    const want = s.enabled && s.dislikes;
+    if (enabled === want) return;
+    enabled = want;
     videoId = null;
     label = null;
     removeCounts();

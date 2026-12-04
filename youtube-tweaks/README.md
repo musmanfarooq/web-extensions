@@ -7,10 +7,11 @@ Personal browser extension that changes some YouTube settings back:
 | Dislike count (estimates from [Return YouTube Dislike](https://returnyoutubedislike.com)) | ✓ | ✓ |
 | Videos per row, 3–10 (Home, Subscriptions, channel pages) | ✓ | ✓ |
 | Font size of video titles and details, 70–150% | ✓ | ✓ |
+| Smaller "up next" sidebar on watch pages, 50–100% (bigger video) | ✓ | ✓ |
 | Hide Shorts on the Home page | ✓ | ✓ |
-| Ad blocking (video ads, feed and page ads) | — | ✓ |
+| Ad blocking (video ads, feed and page ads) | ✓ | ✓ |
 
-Everything is controlled from the toolbar popup. Changes apply straight away, except
+Everything is controlled from the toolbar popup. The switch at the top of the popup turns the whole extension on or off. Changes apply straight away, except
 **Block ads**, which needs a reload of the YouTube tab.
 
 ## Folders
@@ -18,13 +19,12 @@ Everything is controlled from the toolbar popup. Changes apply straight away, ex
 ```
 src/       shared code used by both browsers (content scripts, popup, background, icons)
 chrome/    Chrome-only files (manifest.json)
-firefox/   Firefox-only files (manifest.json, adblock/)
+firefox/   Firefox-only files (manifest.json)
 tools/     build scripts (plain Node.js, no npm install needed)
 build/     build output: .zip, .crx, .xpi and unpacked folders
 ```
 
-The build merges `src/` with `chrome/` or `firefox/`. Ad-blocking code lives only in
-`firefox/`, and the build refuses to put it into the Chrome package.
+The build merges `src/` with `chrome/` or `firefox/`. Ad blocking (`src/adblock/`) is shared by both browsers.
 
 ## Building
 
@@ -94,11 +94,11 @@ Optional: check the Firefox build with Mozilla's linter:
   `returnyoutubedislikeapi.com/votes?videoId=…` (rate limit: 100/min, 10,000/day; results cached
   for 30 min) and add the number to the dislike button. `dislikes.css` widens the button to fit it.
   If the count is missing, open the console (F12) and filter for `[YouTube Tweaks]`.
-- **`firefox/adblock/ad-page.js`** removes `adPlacements` / `adSlots` / `playerAds` from
+- **`src/adblock/ad-page.js`** removes `adPlacements` / `adSlots` / `playerAds` from
   player data (initial page data, `JSON.parse`, `fetch`, `XHR`). It also disables YouTube's
   anti-adblock check, skips ads stitched into the stream (SSAP), recovers from the
   "ad blockers not allowed" error, and hides page ads with CSS.
-  **`firefox/adblock/rules.json`** blocks ad-server requests made by youtube.com.
+  **`src/adblock/rules.json`** blocks ad-server requests made by youtube.com.
 
 When YouTube changes its page structure, the selectors in those files are what usually need
 updating. [uBlock Origin's YouTube filters](https://github.com/uBlockOrigin/uAssets) are a good

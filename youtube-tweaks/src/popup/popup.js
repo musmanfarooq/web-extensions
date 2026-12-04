@@ -22,6 +22,7 @@
         showValue(input);
       }
     }
+    document.body.classList.toggle('off', !settings.enabled);
     for (const row of document.querySelectorAll('[data-depends]')) {
       row.classList.toggle('disabled', !settings[row.dataset.depends]);
     }
@@ -50,7 +51,7 @@
     input.addEventListener('input', () => {
       if (input.type === 'checkbox') {
         save(key, input.checked);
-        if (key === 'adblock') document.getElementById('adblock-hint').hidden = false;
+        if (key === 'adblock' || key === 'enabled') document.getElementById('adblock-hint').hidden = false;
         render();
       } else {
         showValue(input);
@@ -60,10 +61,10 @@
   }
 
   document.getElementById('reset').addEventListener('click', async () => {
-    const adblockBefore = settings.adblock;
+    const adblockBefore = settings.adblock && settings.enabled;
     await chrome.storage.local.clear();
     settings = YTT.normalize();
-    if (settings.adblock !== adblockBefore) document.getElementById('adblock-hint').hidden = false;
+    if ((settings.adblock && settings.enabled) !== adblockBefore) document.getElementById('adblock-hint').hidden = false;
     render();
   });
 

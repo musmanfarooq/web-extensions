@@ -1,4 +1,4 @@
-// FIREFOX BUILD ONLY. Personal-use YouTube ad blocker.
+// Personal-use YouTube ad blocker (shared by the Chrome and Firefox builds).
 // MAIN-world content script, runs at document_start before any YouTube script.
 //
 // Layers:
@@ -17,7 +17,7 @@
 
   try {
     const cached = JSON.parse(localStorage.getItem('ytt-settings') || '{}');
-    if (cached.adblock === false) return;
+    if (cached.adblock === false || cached.enabled === false) return;
   } catch { /* use default: enabled */ }
 
   const AD_KEYS = ['adPlacements', 'adSlots', 'playerAds'];

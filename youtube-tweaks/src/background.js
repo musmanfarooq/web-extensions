@@ -29,20 +29,40 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   return true; // keep the channel open for the async reply
 });
 
-// ----- Ad-blocking network rules (Firefox build only; no-op in Chrome) -----
+// ----- Ad-blocking network rules (on or off with the "Block ads" setting) -----
 const hasAdRules = !!chrome.runtime.getManifest().declarative_net_request && !!chrome.declarativeNetRequest;
 
 async function syncAdRules() {
   if (!hasAdRules) return;
-  const { adblock } = await chrome.storage.local.get('adblock');
-  const on = adblock !== false;
+  const { adblock, enabled } = await chrome.storage.local.get(['adblock', 'enabled']);
+  const on = adblock !== false && enabled !== false;
   await chrome.declarativeNetRequest.updateEnabledRulesets(
     on ? { enableRulesetIds: ['ads'] } : { disableRulesetIds: ['ads'] }
   );
 }
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && 'adblock' in changes) syncAdRules();
+  if (area === 'local' && ('adblock' in changes || 'enabled' in changes)) syncAdRules();
 });
 chrome.runtime.onStartup?.addListener(syncAdRules);
 chrome.runtime.onInstalled.addListener(syncAdRules);
+
+// ----- Toolbar icon: grey while the extension is switched off -----
+const ICONS = {
+  on: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' },
+  off: { 16: 'icons/icon-off-16.png', 32: 'icons/icon-off-32.png' }
+};
+
+async function syncIcon() {
+  const { enabled } = await chrome.storage.local.get('enabled');
+  const on = enabled !== false;
+  chrome.action.setIcon({ path: on ? ICONS.on : ICONS.off }).catch(() => {});
+  chrome.action.setTitle({ title: on ? 'YouTube Tweaks' : 'YouTube Tweaks (off)' }).catch(() => {});
+}
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && 'enabled' in changes) syncIcon();
+});
+chrome.runtime.onStartup?.addListener(syncIcon);
+chrome.runtime.onInstalled.addListener(syncIcon);
+syncIcon(); // also whenever the worker / event page wakes up

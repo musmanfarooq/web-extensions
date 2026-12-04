@@ -85,9 +85,6 @@ function build(target) {
   manifest.version = VERSION;
   const missing = [...referencedFiles(manifest)].filter((f) => !files.has(f));
   if (missing.length) throw new Error(`manifest.json refers to missing files: ${missing.join(', ')}`);
-  if (target === 'chrome' && [...files.keys()].some((f) => f.startsWith('adblock/'))) {
-    throw new Error('Ad-blocking files must never be included in the Chrome build');
-  }
 
   // Package contents (manifest gets the version from package.json).
   const entries = [...files.keys()].sort().map((rel) => ({
@@ -140,7 +137,7 @@ if (!targets.every((t) => TARGETS.includes(t))) {
 }
 
 try {
-  if (!existsSync(join(SRC, 'icons', 'icon-128.png'))) makeIcons();
+  if (!existsSync(join(SRC, 'icons', 'icon-128.png')) || !existsSync(join(SRC, 'icons', 'icon-off-32.png'))) makeIcons();
   mkdirSync(BUILD, { recursive: true });
   targets.forEach(build);
   console.log('\nDone.');

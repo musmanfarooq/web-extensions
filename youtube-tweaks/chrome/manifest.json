@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "YouTube Tweaks",
   "version": "1.0.0",
-  "description": "Dislike counts, videos per row, font size, hide Shorts.",
+  "description": "Dislike counts, videos per row, font size, hide Shorts, block ads.",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon-16.png",
@@ -19,7 +19,8 @@
     }
   },
   "permissions": [
-    "storage"
+    "storage",
+    "declarativeNetRequest"
   ],
   "host_permissions": [
     "https://www.youtube.com/*",
@@ -29,6 +30,17 @@
     "service_worker": "background.js"
   },
   "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "adblock/ad-page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
     {
       "matches": [
         "https://www.youtube.com/*"
@@ -53,5 +65,14 @@
         "content/dislikes.css"
       ]
     }
-  ]
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": true,
+        "path": "adblock/rules.json"
+      }
+    ]
+  }
 }

@@ -36,6 +36,12 @@ header {
   border-bottom: 1px solid var(--line);
 }
 
+[hidden] { display: none !important; }
+
+.master { margin-left: auto; display: flex; }
+
+body.off main { opacity: 0.45; pointer-events: none; }
+
 h1 {
   margin: 0;
   font-size: 15px;

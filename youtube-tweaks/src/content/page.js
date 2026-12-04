@@ -1,17 +1,24 @@
 // MAIN-world content script (runs inside YouTube's own JavaScript context at document_start).
-// Handles: videos per row, font size, hiding Shorts on Home.
+// Handles: videos per row, font size, watch-page sidebar size, hiding Shorts on Home.
 (() => {
   'use strict';
 
   const CACHE_KEY = 'ytt-settings';
   // Fallback used only on the very first load, before bridge.js has cached real settings.
-  const FALLBACK = { gridEnabled: true, videosPerRow: 5, fontScale: 100, hideShorts: true };
+  const FALLBACK = { enabled: true, gridEnabled: true, videosPerRow: 5, fontScale: 100, sidebarScale: 100, hideShorts: true };
+
+  // Master switch off = behave as if every feature were off.
+  function resolve(stored) {
+    const s = { ...FALLBACK, ...stored };
+    if (s.enabled === false) Object.assign(s, { gridEnabled: false, fontScale: 100, sidebarScale: 100, hideShorts: false });
+    return s;
+  }
 
   let S = readCachedSettings();
 
   function readCachedSettings() {
     try {
-      return { ...FALLBACK, ...JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') };
+      return resolve(JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'));
     } catch {
       return { ...FALLBACK };
     }
@@ -113,6 +120,18 @@
         }`);
     }
 
+    const side = Number(S.sidebarScale) / 100;
+    if (side && side < 1) {
+      css.push(`
+        /* Watch page: narrower "up next" column (the player takes the freed space)... */
+        ytd-watch-flexy {
+          --ytd-watch-flexy-sidebar-width: ${Math.round(402 * side)}px !important;
+          --ytd-watch-flexy-sidebar-min-width: ${Math.round(300 * side)}px !important;
+        }
+        /* ...and smaller thumbnails and text inside it. */
+        ytd-watch-flexy #related { zoom: ${side}; }`);
+    }
+
     if (S.hideShorts) {
       css.push(`
         ytd-browse[page-subtype="home"] :is(
@@ -144,7 +163,7 @@
   document.addEventListener('ytt:settings', (e) => {
     const previous = S;
     try {
-      S = { ...FALLBACK, ...JSON.parse(e.detail) };
+      S = resolve(JSON.parse(e.detail));
     } catch {
       return;
     }
@@ -152,5 +171,7 @@
     if (previous.gridEnabled !== S.gridEnabled || previous.videosPerRow !== S.videosPerRow) {
       relayoutGrids();
     }
+    // The player sizes itself from the window, so nudge it after the sidebar changes.
+    if (previous.sidebarScale !== S.sidebarScale) window.dispatchEvent(new Event('resize'));
   });
 })();

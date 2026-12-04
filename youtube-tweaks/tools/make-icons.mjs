@@ -1,5 +1,6 @@
 // Draws the extension icon (red rounded square, white play triangle, three slider
-// marks) and writes src/icons/icon-{16,32,48,128}.png. No image libraries needed.
+// marks) and writes src/icons/icon-{16,32,48,128}.png, plus grey icon-off-{16,32}.png
+// shown in the toolbar while the extension is switched off. No image libraries needed.
 import { deflateSync } from 'node:zlib';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -28,7 +29,7 @@ function inTriangle(x, y, [ax, ay], [bx, by], [cx, cy]) {
   return !(neg && pos);
 }
 
-function colorAt(x, y) {
+function colorAt(x, y, off = false) {
   if (!inRoundedRect(x, y, 0.04, 0.04, 0.96, 0.96, 0.22)) return null;
   // Play triangle, shifted up to leave room for the slider marks
   if (inTriangle(x, y, [0.38, 0.2], [0.38, 0.6], [0.7, 0.4])) return [255, 255, 255];
@@ -36,17 +37,17 @@ function colorAt(x, y) {
   for (const [bx, w] of [[0.22, 0.14], [0.43, 0.14], [0.64, 0.14]]) {
     if (inRoundedRect(x, y, bx, 0.72, bx + w, 0.8, 0.04)) return [255, 255, 255];
   }
-  return [255, 0, 51];
+  return off ? [138, 138, 138] : [255, 0, 51];
 }
 
-function render(size) {
+function render(size, off = false) {
   const px = Buffer.alloc(size * size * 4);
   for (let py = 0; py < size; py++) {
     for (let pxl = 0; pxl < size; pxl++) {
       let r = 0, g = 0, b = 0, a = 0;
       for (let sy = 0; sy < SS; sy++) {
         for (let sx = 0; sx < SS; sx++) {
-          const c = colorAt((pxl + (sx + 0.5) / SS) / size, (py + (sy + 0.5) / SS) / size);
+          const c = colorAt((pxl + (sx + 0.5) / SS) / size, (py + (sy + 0.5) / SS) / size, off);
           if (c) { r += c[0]; g += c[1]; b += c[2]; a++; }
         }
       }
@@ -94,6 +95,9 @@ export function makeIcons() {
   mkdirSync(OUT, { recursive: true });
   for (const size of SIZES) {
     writeFileSync(join(OUT, `icon-${size}.png`), png(size, render(size)));
+  }
+  for (const size of [16, 32]) {
+    writeFileSync(join(OUT, `icon-off-${size}.png`), png(size, render(size, true)));
   }
   console.log(`Icons written to ${OUT}`);
 }
