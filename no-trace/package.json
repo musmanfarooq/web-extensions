@@ -1,0 +1,15 @@
+{
+  "name": "no-trace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NoTrace browser extension (Chrome + Firefox). The version here is stamped into both manifests at build time.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs all",
+    "build:chrome": "node tools/build.mjs chrome",
+    "build:firefox": "node tools/build.mjs firefox",
+    "icons": "node tools/make-icons.mjs",
+    "update-lists": "node tools/update-lists.mjs",
+    "test:firefox": "node tools/build.mjs firefox && node tools/e2e-firefox.mjs"
+  }
+}

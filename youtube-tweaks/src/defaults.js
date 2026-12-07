@@ -8,6 +8,8 @@
     videosPerRow: 5,     // 3–10
     fontScale: 100,      // % size of video titles/metadata everywhere
     sidebarScale: 100,   // % size of the "up next" sidebar on watch pages (smaller = bigger video)
+    dimWatched: true,    // Dim videos you have already watched (Home, Search, watch sidebar)
+    dimThreshold: 70,    // 10–100: dim videos watched at least this much (%)
     hideShorts: true,    // Hide Shorts shelves/items on the Home page
     adblock: true        // Block YouTube ads (Chrome and Firefox)
   });
@@ -15,7 +17,8 @@
   const LIMITS = Object.freeze({
     videosPerRow: { min: 3, max: 10, step: 1 },
     fontScale: { min: 70, max: 150, step: 5 },
-    sidebarScale: { min: 50, max: 100, step: 5 }
+    sidebarScale: { min: 50, max: 100, step: 5 },
+    dimThreshold: { min: 10, max: 100, step: 5 }
   });
 
   function clamp(value, { min, max, step }) {

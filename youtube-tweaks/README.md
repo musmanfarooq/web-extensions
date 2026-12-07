@@ -8,6 +8,7 @@ Personal browser extension that changes some YouTube settings back:
 | Videos per row, 3–10 (Home, Subscriptions, channel pages) | ✓ | ✓ |
 | Font size of video titles and details, 70–150% | ✓ | ✓ |
 | Smaller "up next" sidebar on watch pages, 50–100% (bigger video) | ✓ | ✓ |
+| Dim videos you've already watched (at or above a chosen % watched) on Home, Search and the watch sidebar | ✓ | ✓ |
 | Hide Shorts on the Home page | ✓ | ✓ |
 | Ad blocking (video ads, feed and page ads) | ✓ | ✓ |
 
@@ -90,6 +91,9 @@ Optional: check the Firefox build with Mozilla's linter:
 - **`src/content/bridge.js`** reads settings from extension storage and passes them to
   page.js. It caches a copy in youtube.com's `localStorage` so page.js can read it before YouTube
   starts, and sends a `ytt:settings` event for live changes.
+- **`src/content/dim-watched.js`** reads the width of the red resume-progress bar on each thumbnail
+  and adds the class `ytt-watched` (opacity 0.5, in `dim-watched.css`) to the whole card when it
+  is at or above the threshold. It only looks inside Home, Search and the watch sidebar.
 - **`src/content/dislikes.js`** + **`src/background.js`** fetch
   `returnyoutubedislikeapi.com/votes?videoId=…` (rate limit: 100/min, 10,000/day; results cached
   for 30 min) and add the number to the dislike button. `dislikes.css` widens the button to fit it.

@@ -59,11 +59,13 @@
       "js": [
         "defaults.js",
         "content/bridge.js",
-        "content/dislikes.js"
+        "content/dislikes.js",
+        "content/dim-watched.js"
       ],
       "run_at": "document_start",
       "css": [
-        "content/dislikes.css"
+        "content/dislikes.css",
+        "content/dim-watched.css"
       ]
     }
   ],

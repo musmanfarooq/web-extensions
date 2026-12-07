@@ -58,6 +58,18 @@
 
     <section>
       <label class="row toggle">
+        <span>Dim watched videos</span>
+        <input type="checkbox" data-key="dimWatched">
+      </label>
+      <div class="row slider" data-depends="dimWatched">
+        <span>Dim at watched</span>
+        <input type="range" data-key="dimThreshold">
+        <output data-for="dimThreshold" data-suffix="%"></output>
+      </div>
+    </section>
+
+    <section>
+      <label class="row toggle">
         <span>Hide Shorts on Home</span>
         <input type="checkbox" data-key="hideShorts">
       </label>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NoTrace settings</title>
+  <script src="embed-mode.js"></script>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top page-head">
+    <img src="../icons/icon-48.png" alt="" width="32" height="32">
+    <h1>NoTrace settings</h1>
+  </header>
+
+  <div class="status" id="status">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="text">
+      <strong id="status-title">Protection on</strong>
+      <small id="status-sub"></small>
+    </div>
+    <label class="switch" title="Turn NoTrace on or off">
+      <input type="checkbox" id="enabled" role="switch" aria-label="NoTrace enabled">
+      <span class="slider" aria-hidden="true"></span>
+    </label>
+  </div>
+
+  <div id="permission" class="banner" hidden>
+    <span>NoTrace needs access to all websites to work.</span>
+    <button id="grant" type="button">Allow</button>
+  </div>
+
+  <main>
+    <section class="card">
+      <h2>All websites</h2>
+      <p class="hint">These settings apply everywhere, except on websites with their own rules below.</p>
+      <label class="row toggle">
+        <span>Block trackers<small>Ad and analytics servers, tracking pixels, tracking parameters in links (utm_*, fbclid, gclid…), and sends Do-Not-Track and Global Privacy Control.</small></span>
+        <input type="checkbox" id="blockTracking">
+      </label>
+      <label class="row toggle">
+        <span>Block fingerprinting<small>Randomises canvas, WebGL and audio output, hides hardware and screen details, empties device lists, and hides local IP addresses from WebRTC.</small></span>
+        <input type="checkbox" id="blockFingerprinting">
+      </label>
+      <div class="field">
+        <span class="label">Cookies</span>
+        <label class="row radio"><input type="radio" name="cookies" value="allow-all"><span>Accept all cookies</span></label>
+        <label class="row radio"><input type="radio" name="cookies" value="block-third-party"><span>Block third-party cookies<small>Default. Sites can still keep you signed in.</small></span></label>
+        <label class="row radio"><input type="radio" name="cookies" value="block-all"><span>Block all cookies<small>Many sites will not remember you or let you sign in.</small></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Website rules</h2>
+      <p class="hint">Add a website to give it its own settings. A rule for <code>example.com</code> also covers its subdomains; a rule for a subdomain wins over the main one. Anything left on “Use global” follows the settings above.</p>
+      <form id="add-form" class="add">
+        <input id="add-host" type="text" placeholder="example.com or https://example.com/page" autocomplete="off" spellcheck="false" aria-label="Website address">
+        <button class="primary" type="submit">Add website</button>
+      </form>
+      <p id="add-error" class="error" hidden></p>
+      <div id="sites"></div>
+      <p id="no-sites" class="hint">No website rules yet.</p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <span>Reset everything<small>Clears the global settings and all website rules.</small></span>
+        <button id="reset" class="danger" type="button">Reset to defaults</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

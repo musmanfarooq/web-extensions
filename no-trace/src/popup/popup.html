@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NoTrace</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="view" id="mainView">
+    <header class="top">
+      <img src="../icons/icon-32.png" id="logo" alt="" width="24" height="24">
+      <h1>NoTrace</h1>
+    </header>
+
+    <div class="status" id="status">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="text">
+        <strong id="status-title">Protection on</strong>
+        <small id="status-sub"></small>
+      </div>
+      <label class="switch" title="Turn NoTrace on or off">
+        <input type="checkbox" id="enabled" role="switch" aria-label="NoTrace enabled">
+        <span class="slider" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <div id="permission" class="banner" hidden>
+      <span>NoTrace needs access to all websites to work.</span>
+      <button id="grant" type="button">Allow</button>
+    </div>
+
+    <div id="count" class="count" hidden><strong id="count-n">0</strong> blocked on this page</div>
+
+    <main id="features">
+      <section>
+        <h2>All websites</h2>
+        <label class="row toggle">
+          <span>Block trackers<small>Ads, analytics, tracking links</small></span>
+          <input type="checkbox" id="blockTracking">
+        </label>
+        <label class="row toggle">
+          <span>Block fingerprinting<small>Canvas, WebGL, audio, device info</small></span>
+          <input type="checkbox" id="blockFingerprinting">
+        </label>
+      </section>
+
+      <section>
+        <h2>Cookies</h2>
+        <label class="row radio"><input type="radio" name="cookies" value="allow-all"><span>Accept all cookies</span></label>
+        <label class="row radio"><input type="radio" name="cookies" value="block-third-party"><span>Block third-party cookies</span></label>
+        <label class="row radio"><input type="radio" name="cookies" value="block-all"><span>Block all cookies<small>May sign you out of websites</small></span></label>
+      </section>
+
+      <section id="site-section" hidden>
+        <h2>This site</h2>
+        <div class="row">
+          <span><strong id="site-name"></strong><small id="site-state"></small></span>
+          <button id="site-edit" type="button"></button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <button id="open-options" type="button">Settings &amp; site rules</button>
+      <span class="hint" id="reload-hint" hidden>Reload the page to apply.</span>
+    </footer>
+  </div>
+
+  <!-- Settings open inside the panel: the same settings page, in compact form. -->
+  <div class="view settings-view" id="settingsView" hidden>
+    <header class="top sub-top">
+      <button id="backBtn" class="icon-btn" title="Back" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h1>Settings</h1>
+      <button id="optionsTab" class="icon-btn" title="Open settings in a full tab" aria-label="Open settings in a full tab">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </button>
+    </header>
+    <iframe id="settingsFrame" title="Settings"></iframe>
+  </div>
+
+  <script src="../defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
