@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIREFOX = process.argv[2] || process.env.FIREFOX_PATH || ['/usr/bin/firefox', 'C:/Program Files/Mozilla Firefox/firefox.exe', '/Applications/Firefox.app/Contents/MacOS/firefox'].find((p) => fs.existsSync(p));
 const EXT_DIR = path.join(ROOT, 'build', 'unpacked', 'firefox');
-const EXT_ID = 'no-trace@personal';
+const EXT_ID = '{6580296f-76a2-4908-884e-f75518dcefac}';
 const EXT_UUID = '7a1f3c52-9d4e-4b6a-8c2d-0e5f1a3b7c99';
 const PORT_BIDI = 9500 + Math.floor(Math.random() * 400);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

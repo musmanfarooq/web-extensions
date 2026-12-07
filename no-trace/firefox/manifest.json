@@ -65,7 +65,7 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "no-trace@personal",
+      "id": "{6580296f-76a2-4908-884e-f75518dcefac}",
       "strict_min_version": "128.0",
       "data_collection_permissions": {
         "required": [

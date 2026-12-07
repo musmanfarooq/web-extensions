@@ -27,12 +27,13 @@ const KIND_TEXT = {
   'scripted-link': 'pop-under link',
   link: 'new-tab link',
   'new-tab': 'new tab',
+  redirect: 'auto-redirect',
 };
 
 async function load() {
   const data = await api.storage.local.get(['settings', 'allowlist', 'history', 'stats']);
   state = {
-    settings: { enabled: true, showToast: true, strictMode: false, ...(data.settings || {}) },
+    settings: { enabled: true, showToast: true, strictMode: false, blockRedirects: false, ...(data.settings || {}) },
     allowlist: data.allowlist || [],
     history: data.history || [],
     stats: data.stats || { totalBlocked: 0 },

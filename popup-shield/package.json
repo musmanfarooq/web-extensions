@@ -1,6 +1,6 @@
 {
   "name": "popup-shield",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "description": "Open-source popup blocker for Chrome and Firefox with an allowlist and blocked-popup history.",
   "private": true,
   "license": "MIT",

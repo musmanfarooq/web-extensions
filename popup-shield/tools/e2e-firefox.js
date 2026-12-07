@@ -34,6 +34,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const PAGES = {
   '/target.html': '<title>target</title><h1>target page</h1>',
+  '/redir-js.html': '<title>redir</title><h1>redir js</h1><script>location.href = "http://localhost:PORT/target.html?from=auto-js"</script>',
+  '/redir-replace.html': '<title>redir</title><h1>redir replace</h1><script>setTimeout(() => location.replace("http://localhost:PORT/target.html?from=auto-replace"), 300)</script>',
+  '/redir-meta.html': '<title>redir</title><meta http-equiv="refresh" content="0;url=http://localhost:PORT/target.html?from=auto-meta"><h1>redir meta</h1>',
+  '/redir-same.html': '<title>redir</title><h1>redir same</h1><script>location.href = "/target.html?from=auto-same"</script>',
+  '/redir-click.html': '<title>redir</title><button id="go" style="position:fixed;left:10px;top:10px;width:200px;height:40px" onclick="location.href=\'http://localhost:PORT/target.html?from=button-redirect\'">go</button>',
+  '/redir-anywhere.html': '<title>redir</title><div id="text" style="position:fixed;left:250px;top:260px;width:200px;height:40px">just text</div><script>document.addEventListener("click", () => { location.href = "http://localhost:PORT/target.html?from=click-anywhere" })</script>',
   '/click.html': `<title>click</title>
     <button id="open" style="position:fixed;left:10px;top:10px;width:200px;height:40px"
       onclick="window.__r = window.open('/target.html?from=button')">open</button>
@@ -437,6 +443,34 @@ async function main() {
     extra = await newTabsAfter(() => clickAt('#link'));
     check('strict mode still allows same-site new-tab link', extra.length === 1, urls(extra));
     await setSettings({ strictMode: false });
+
+    // --- auto-redirects ---
+    const pageUrl = () => evalPage('location.pathname + location.search');
+    await load(ORIGIN + '/redir-js.html');
+    await sleep(1000);
+    check('redirects off: script redirect to another site goes through', /from=auto-js/.test(await pageUrl()), await pageUrl());
+
+    await setSettings({ blockRedirects: true });
+    await sleep(800);
+    for (const [name, file] of [['location.href at load', 'redir-js'], ['location.replace after 300ms', 'redir-replace'], ['meta refresh', 'redir-meta']]) {
+      await load(ORIGIN + '/' + file + '.html');
+      await sleep(1200);
+      const u = await pageUrl();
+      check('redirects on: ' + name + ' to another site is blocked', u.startsWith('/' + file), u);
+    }
+    await load(ORIGIN + '/redir-same.html');
+    await sleep(1000);
+    check('redirects on: same-site redirect still works', /from=auto-same/.test(await pageUrl()), await pageUrl());
+    await load(ORIGIN + '/redir-anywhere.html');
+    await clickAt('#text');
+    await sleep(800);
+    check('redirects on: "click anywhere" redirect is blocked', (await pageUrl()).startsWith('/redir-anywhere'), await pageUrl());
+    await load(ORIGIN + '/redir-click.html');
+    await clickAt('#go');
+    await sleep(800);
+    check('redirects on: button you click may navigate', /from=button-redirect/.test(await pageUrl()), await pageUrl());
+    await setSettings({ blockRedirects: false });
+    await sleep(800);
 
     await extEval(`browser.storage.local.set({ allowlist: ['127.0.0.1'] })`);
     await sleep(500);

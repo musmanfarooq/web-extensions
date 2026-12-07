@@ -67,7 +67,8 @@
         return;
       }
       if (!data || typeof data.url !== 'string') return;
-      const kind = data.kind === 'scripted-link' ? 'scripted-link' : 'window.open';
+      const kind =
+        data.kind === 'scripted-link' || data.kind === 'redirect' ? data.kind : 'window.open';
       reportBlocked(data.url, kind);
     },
     true
@@ -482,12 +483,15 @@
     toast = null;
   }
 
-  function showToast(url) {
+  function showToast(url, kind) {
     if (!document.documentElement) return;
     if (!toast) toast = buildToast();
     toast.count += 1;
+    if (kind === 'redirect') toast.redirects = (toast.redirects || 0) + 1;
     toast.title.textContent =
-      toast.count === 1 ? 'Popup blocked' : toast.count + ' popups blocked';
+      toast.redirects === toast.count
+        ? toast.count === 1 ? 'Redirect blocked' : toast.count + ' redirects blocked'
+        : toast.count === 1 ? 'Popup blocked' : toast.count + ' popups blocked';
     if (url && isWebHref(url)) {
       toast.lastUrl = url;
       toast.url.textContent = url;
@@ -502,6 +506,6 @@
   }
 
   api.runtime.onMessage.addListener((msg) => {
-    if (msg && msg.type === 'toast' && state.showToast !== false) showToast(msg.url);
+    if (msg && msg.type === 'toast' && state.showToast !== false) showToast(msg.url, msg.kind);
   });
 })();

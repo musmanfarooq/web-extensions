@@ -13,7 +13,7 @@ let state = { settings: {}, allowlist: [], stats: {} };
 async function load() {
   const data = await api.storage.local.get(['settings', 'allowlist', 'stats']);
   state = {
-    settings: { enabled: true, showToast: true, strictMode: false, ...(data.settings || {}) },
+    settings: { enabled: true, showToast: true, strictMode: false, blockRedirects: false, ...(data.settings || {}) },
     allowlist: data.allowlist || [],
     stats: data.stats || { totalBlocked: 0, since: Date.now() },
   };

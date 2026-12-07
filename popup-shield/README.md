@@ -24,6 +24,13 @@ No account, no tracking, no network requests. Everything stays in your browser.
 - **Blocked-popup history.** The last **10** blocked popups are listed in the toolbar panel, where you can open, copy or remove each one. The limit is fixed at 10 by design. Popups blocked in private/incognito windows are never saved.
 - **In-page notice.** When something is blocked, a small card offers **Open it** and **Always allow this site**. You can turn the notice off.
 - **Strict mode** (optional). Also blocks cross-site `target="_blank"` links you click directly. This catches the invisible full-page "click anywhere" ad overlays.
+- **Auto-redirect blocking** (optional, off by default). Stops a page from sending you to *another website* by itself: `location.href = …`, `location.replace()`, meta-refresh and similar script redirects. It never touches:
+  - redirects within the same site (a login sending you on to `/dashboard`)
+  - links you click, and buttons you press whose handler navigates
+  - back/forward and reload
+  - server-side (HTTP 301/302) redirects, which happen before any page script runs
+
+  If a sign-in or payment page that bounces through another site misbehaves, add it to the allowlist.
 - **Badge counter** showing how many popups were blocked on the current tab, plus a lifetime counter.
 - **Grey toolbar icon** when the current site is allowed or protection is paused.
 - **Master on/off switch.**
@@ -115,6 +122,8 @@ Popup Shield blocks in two layers that back each other up.
    Anything else gets `null`, exactly like the browser's own blocker returns, so sites handle it gracefully. A popup that calls `blur()` or makes its opener `focus()` right after opening is a pop-under, and gets closed.
 
    The background script registers this layer dynamically and excludes allowlisted sites, so an allowed site never gets it at all.
+
+   **Redirect layer** ([`content/redirects.js`](src/content/redirects.js)), only while *Block auto-redirects* is on. It uses the browser's Navigation API: its `navigate` event fires before every navigation the page starts itself and can be cancelled. A navigation is cancelled when the user didn't start it, it leaves the current site, and there was no real click on something clickable in the last 5 seconds. It is registered the same way as the page layer, so allowlisted sites never get it. It needs Chrome 102+ / Firefox with the Navigation API (Firefox 128 is the manifest minimum, but redirect blocking only works on versions that ship the API; the end-to-end suite runs on Firefox 160).
 2. **Browser layer** ([`background.js`](src/background.js)) watches every new tab or window a page opens (`webNavigation.onCreatedNavigationTarget`). It closes the ones not explained by a real user action. The content script ([`content/isolated.js`](src/content/isolated.js)) reports genuine actions: clicks on buttons and links, Ctrl-clicks, middle-clicks, right-clicks and drags. It reads a link's address again after the page's own handlers run, which catches link shims that rewrite it. Each click explains one tab only. Script-generated clicks are ignored.
 
 Blocked popups are counted on the badge, added to the history (http/https links only), and shown in the in-page notice.
@@ -127,6 +136,7 @@ There is **one copy of the code** in `src/`. Only the manifest differs per brows
 src/                     the extension code, shared by both browsers
   ├─ background.js         blocking layer 2, history, badge, allowlist, shortcuts
   ├─ content/main-world.js blocking layer 1 (page world)
+  ├─ content/redirects.js  optional auto-redirect blocker (page world, top frame)
   ├─ content/isolated.js   user-intent tracking, scripted-link blocking, notice
   ├─ shared/sites.js       domain parsing / allowlist matching
   ├─ popup/                toolbar panel
@@ -185,6 +195,7 @@ Popup Shield makes **no network requests** and collects **no data**. Settings, t
 
 - Tabs that were already open when you installed the extension, or when you changed a site's allow/block status, need a reload. The panel and the notice offer a **Reload** button.
 - If a popup slips past the page layer, the browser layer closes it. You may see the tab flash for a split second.
+- Auto-redirect blocking can't see server-side (HTTP) redirects, and it is verified end-to-end on Firefox only. The Chrome suite needs Edge, Chromium or Chrome for Testing, which wasn't available.
 - Browser-internal pages (`chrome://`, `about:`, the extension stores) can't be scripted by any extension.
 
 ## License

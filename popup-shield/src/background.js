@@ -8,6 +8,8 @@
  *   Layer 1 (page): content/main-world.js replaces window.open on every
  *     non-allowlisted site. Registered dynamically here so the allowlist is
  *     honoured synchronously, before any page script runs.
+ *   Redirects: content/redirects.js (Navigation API) cancels cross-site navigations a
+ *     page starts by itself, when "Block auto-redirects" is on. Registered the same way.
  *   Layer 2 (browser): webNavigation.onCreatedNavigationTarget sees every tab
  *     or window a page opens. Anything not explained by a real user action
  *     (Ctrl/middle click, context menu, clicking a new-tab link) is closed.
@@ -25,10 +27,12 @@ const api = typeof browser !== 'undefined' ? browser : chrome;
 
 const HISTORY_LIMIT = 10; // Fixed by design; not user-configurable.
 const MAIN_SCRIPT_ID = 'popup-shield-main';
+const REDIRECT_SCRIPT_ID = 'popup-shield-redirects';
 const DEFAULT_SETTINGS = Object.freeze({
   enabled: true,
   showToast: true,
   strictMode: false,
+  blockRedirects: false,
 });
 
 const ICONS = {
@@ -130,13 +134,13 @@ function syncMainScript() {
   return syncing;
 }
 
-function mainScriptDefinition(excludeMatches, withFallback) {
+function scriptDefinition(id, file, excludeMatches, { allFrames, withFallback }) {
   const script = {
-    id: MAIN_SCRIPT_ID,
-    js: ['content/main-world.js'],
+    id,
+    js: [file],
     matches: ['<all_urls>'],
     runAt: 'document_start',
-    allFrames: true,
+    allFrames,
     world: 'MAIN',
     persistAcrossSessions: true,
   };
@@ -146,18 +150,16 @@ function mainScriptDefinition(excludeMatches, withFallback) {
 }
 
 /**
- * Bring the registered page script in line with the settings. Changes are
+ * Bring one registered page script in line with the settings. Changes are
  * applied incrementally (register once, then update) because rapid
  * unregister/register cycles are not reliable in every browser.
  */
-async function doSyncMainScript() {
-  const { settings, allowlist } = await getConfig();
-  const exclude = allowlist.flatMap(Sites.toMatchPatterns);
-  const existing = await api.scripting.getRegisteredContentScripts({ ids: [MAIN_SCRIPT_ID] });
+async function syncOne(id, file, wanted, exclude, opts) {
+  const existing = await api.scripting.getRegisteredContentScripts({ ids: [id] });
   const current = existing[0];
 
-  if (!settings.enabled) {
-    if (current) await api.scripting.unregisterContentScripts({ ids: [MAIN_SCRIPT_ID] });
+  if (!wanted) {
+    if (current) await api.scripting.unregisterContentScripts({ ids: [id] });
     return;
   }
 
@@ -165,20 +167,33 @@ async function doSyncMainScript() {
     const have = JSON.stringify([...(current.excludeMatches || [])].sort());
     if (have === JSON.stringify([...exclude].sort())) return; // already up to date
     try {
-      await api.scripting.updateContentScripts([{ id: MAIN_SCRIPT_ID, excludeMatches: exclude }]);
+      await api.scripting.updateContentScripts([{ id, excludeMatches: exclude }]);
       return;
     } catch (_) {
       // Fall back to re-registering below.
-      await api.scripting.unregisterContentScripts({ ids: [MAIN_SCRIPT_ID] });
+      await api.scripting.unregisterContentScripts({ ids: [id] });
     }
   }
 
   try {
-    await api.scripting.registerContentScripts([mainScriptDefinition(exclude, true)]);
+    await api.scripting.registerContentScripts([scriptDefinition(id, file, exclude, { ...opts, withFallback: opts.allFrames })]);
   } catch (err) {
     // Browsers that don't know matchOriginAsFallback (older Firefox).
-    await api.scripting.registerContentScripts([mainScriptDefinition(exclude, false)]);
+    await api.scripting.registerContentScripts([scriptDefinition(id, file, exclude, { ...opts, withFallback: false })]);
   }
+}
+
+async function doSyncMainScript() {
+  const { settings, allowlist } = await getConfig();
+  const exclude = allowlist.flatMap(Sites.toMatchPatterns);
+  await syncOne(MAIN_SCRIPT_ID, 'content/main-world.js', settings.enabled, exclude, { allFrames: true });
+  await syncOne(
+    REDIRECT_SCRIPT_ID,
+    'content/redirects.js',
+    settings.enabled && settings.blockRedirects,
+    exclude,
+    { allFrames: false }
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -319,7 +334,7 @@ async function isUserBackgroundTab(tabId, sourceTab) {
 // Recording a blocked popup
 // ---------------------------------------------------------------------------
 
-const KIND_LABELS = new Set(['window.open', 'scripted-link', 'link', 'new-tab']);
+const KIND_LABELS = new Set(['window.open', 'scripted-link', 'link', 'new-tab', 'redirect']);
 
 function recordBlocked({ tab, url, kind }) {
   return serial(async () => {
