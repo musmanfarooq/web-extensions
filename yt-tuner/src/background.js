@@ -57,7 +57,7 @@ async function syncIcon() {
   const { enabled } = await chrome.storage.local.get('enabled');
   const on = enabled !== false;
   chrome.action.setIcon({ path: on ? ICONS.on : ICONS.off }).catch(() => {});
-  chrome.action.setTitle({ title: on ? 'YouTube Tweaks' : 'YouTube Tweaks (off)' }).catch(() => {});
+  chrome.action.setTitle({ title: on ? 'YTtuner' : 'YTtuner (off)' }).catch(() => {});
 }
 
 chrome.storage.onChanged.addListener((changes, area) => {

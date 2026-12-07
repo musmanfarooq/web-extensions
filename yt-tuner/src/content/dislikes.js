@@ -7,11 +7,11 @@
 //    icon-only button whenever our span is inside it,
 //  - watches the button and puts the span back immediately if YouTube removes it,
 //  - retries failed lookups.
-// Open the browser console and filter by "[YouTube Tweaks]" to see what it's doing.
+// Open the browser console and filter by "[YTtuner]" to see what it's doing.
 (() => {
   'use strict';
 
-  const LOG = '[YouTube Tweaks]';
+  const LOG = '[YTtuner]';
   const MARK = 'ytt-dislike-count';
   // Places YouTube has used for the watch-page like/dislike pair (newest first).
   const DISLIKE_BUTTON_SELECTORS = [

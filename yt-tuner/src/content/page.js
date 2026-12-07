@@ -71,7 +71,7 @@
       }
     });
   } catch (e) {
-    console.warn('[YouTube Tweaks] grid hook unavailable', e);
+    console.warn('[YTtuner] grid hook unavailable', e);
   }
 
   // Ask existing grids to recalculate after a settings change.

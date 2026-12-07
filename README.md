@@ -8,7 +8,7 @@ A monorepo for my browser extensions. Each extension supports **Chrome** (and ot
 |---|---|:-:|:-:|
 | [**Popup Shield**](popup-shield/) | Popup blocker. Stops popups, pop-unders and surprise new tabs, with a per-site allowlist, blocked-popup history and strict mode. No network requests, no tracking. | ✓ | ✓ |
 | [**NoTrace**](no-trace/) | Blocks trackers, browser fingerprinting and third-party cookies. Global settings plus per-website overrides. | ✓ | ✓ |
-| [**YouTube Tweaks**](youtube-tweaks/) | Restores dislike counts, sets videos per row and font size, hides Shorts, and blocks ads (Firefox only). | ✓ | ✓ |
+| [**YTtuner**](yt-tuner/) | Restores dislike counts, sets videos per row and font size, hides Shorts, and blocks ads (Firefox only). | ✓ | ✓ |
 
 See each extension's README for features, install steps and how it works.
 
@@ -17,15 +17,15 @@ See each extension's README for features, install steps and how it works.
 ```
 web-extensions/
 ├── popup-shield/      Popup Shield (src/, manifests/, tools/, tests)
-├── youtube-tweaks/    YouTube Tweaks (src/, chrome/, firefox/, tools/)
-├── no-trace/          NoTrace (src/, chrome/, firefox/, tools/), same layout as YouTube Tweaks
+├── yt-tuner/          YTtuner (src/, chrome/, firefox/, tools/)
+├── no-trace/          NoTrace (src/, chrome/, firefox/, tools/), same layout as YTtuner
 ├── package.json       root scripts that build everything
 └── .gitignore
 ```
 
 Each extension is self-contained, with its own `package.json`, build scripts and version. The two follow slightly different conventions, which is why they keep separate READMEs:
 
-| | Popup Shield | YouTube Tweaks |
+| | Popup Shield | YTtuner |
 |---|---|---|
 | Shared code | `src/` | `src/` |
 | Per-browser files | `manifests/chrome.json`, `manifests/firefox.json` | `chrome/`, `firefox/` (manifest, plus Firefox-only ad blocking) |
@@ -42,7 +42,7 @@ From the repo root:
 ```
 npm run build                    # build every extension
 npm run build:popup-shield
-npm run build:youtube-tweaks
+npm run build:yt-tuner
 npm test                         # Popup Shield unit tests
 ```
 
@@ -77,4 +77,4 @@ Chrome `.crx` signing keys (`*.pem`) fix each extension's ID. They are git-ignor
 
 ## License
 
-Popup Shield is released under the [MIT License](popup-shield/LICENSE). YouTube Tweaks does not have a license file yet.
+Popup Shield is released under the [MIT License](popup-shield/LICENSE). YTtuner does not have a license file yet.

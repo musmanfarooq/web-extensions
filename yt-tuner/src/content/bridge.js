@@ -22,7 +22,7 @@
     try { localStorage.setItem(CACHE_KEY, json); } catch { /* storage disabled */ }
     document.dispatchEvent(new CustomEvent('ytt:settings', { detail: json }));
     for (const fn of listeners) {
-      try { fn(settings); } catch (e) { console.error('[YouTube Tweaks]', e); }
+      try { fn(settings); } catch (e) { console.error('[YTtuner]', e); }
     }
   }
 

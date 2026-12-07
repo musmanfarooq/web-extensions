@@ -3,9 +3,9 @@
   "private": true,
   "description": "Monorepo for Chrome and Firefox web extensions.",
   "scripts": {
-    "build": "npm run build:popup-shield && npm run build:youtube-tweaks && npm run build:no-trace",
+    "build": "npm run build:popup-shield && npm run build:yt-tuner && npm run build:no-trace",
     "build:popup-shield": "npm --prefix popup-shield run build",
-    "build:youtube-tweaks": "npm --prefix youtube-tweaks run build",
+    "build:yt-tuner": "npm --prefix yt-tuner run build",
     "build:no-trace": "npm --prefix no-trace run build",
     "test": "npm --prefix popup-shield test"
   }

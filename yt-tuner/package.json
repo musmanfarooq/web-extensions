@@ -1,8 +1,8 @@
 {
-  "name": "youtube-tweaks",
+  "name": "yt-tuner",
   "version": "1.0.3",
   "private": true,
-  "description": "YouTube Tweaks browser extension (Chrome + Firefox). The version here is stamped into both manifests at build time.",
+  "description": "YTtuner browser extension (Chrome + Firefox). The version here is stamped into both manifests at build time.",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs all",

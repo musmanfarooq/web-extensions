@@ -4,9 +4,9 @@
 // (browser-specific files, which win on conflicts), checks the result, deletes that
 // browser's previous build output, and writes:
 //   build/unpacked/<browser>/                 ready for "Load unpacked" / about:debugging
-//   build/youtube-tweaks-<browser>-<ver>.zip  store-ready archive
-//   build/youtube-tweaks-chrome-<ver>.crx     signed with tools/keys/chrome-key.pem
-//   build/youtube-tweaks-firefox-<ver>.xpi    unsigned (Firefox Developer Edition)
+//   build/yt-tuner-<browser>-<ver>.zip  store-ready archive
+//   build/yt-tuner-chrome-<ver>.crx     signed with tools/keys/chrome-key.pem
+//   build/yt-tuner-firefox-<ver>.xpi    unsigned (Firefox Developer Edition)
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
@@ -95,7 +95,7 @@ function build(target) {
   }));
 
   // Replace the previous build of this browser: delete its old archives (any version).
-  const oldArchive = new RegExp(`^youtube-tweaks-${target}-.+\\.(zip|crx|xpi)$`);
+  const oldArchive = new RegExp(`^yt-tuner-${target}-.+\\.(zip|crx|xpi)$`);
   for (const name of readdirSync(BUILD)) {
     if (oldArchive.test(name)) rmSync(join(BUILD, name), { force: true });
   }
@@ -111,7 +111,7 @@ function build(target) {
 
   // Archives
   const zip = createZip(entries);
-  const baseName = `youtube-tweaks-${target}-${VERSION}`;
+  const baseName = `yt-tuner-${target}-${VERSION}`;
   const written = [`unpacked/${target}/`];
   writeFileSync(join(BUILD, `${baseName}.zip`), zip);
   written.push(`${baseName}.zip`);

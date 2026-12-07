@@ -1,4 +1,4 @@
-# YouTube Tweaks
+# YTtuner
 
 Personal browser extension that changes some YouTube settings back:
 
@@ -41,10 +41,10 @@ Or `npm run build` (also `npm run build:chrome` / `npm run build:firefox`), or d
 
 | File | Use |
 |---|---|
-| `youtube-tweaks-chrome-<ver>.zip` | Chrome Web Store upload format |
-| `youtube-tweaks-chrome-<ver>.crx` | Signed Chrome package (see note below) |
-| `youtube-tweaks-firefox-<ver>.zip` | Same contents as the .xpi |
-| `youtube-tweaks-firefox-<ver>.xpi` | Unsigned Firefox add-on |
+| `yt-tuner-chrome-<ver>.zip` | Chrome Web Store upload format |
+| `yt-tuner-chrome-<ver>.crx` | Signed Chrome package (see note below) |
+| `yt-tuner-firefox-<ver>.zip` | Same contents as the .xpi |
+| `yt-tuner-firefox-<ver>.xpi` | Unsigned Firefox add-on |
 | `unpacked/chrome/`, `unpacked/firefox/` | Unpacked folders for loading directly in the browser |
 
 The version comes from `package.json` and is written into both manifests.
@@ -59,7 +59,7 @@ The `.crx` is signed with `tools/keys/chrome-key.pem`, which is created on the f
 ### Firefox Developer Edition
 1. Open `about:config` and set `xpinstall.signatures.required` to `false`.
 2. Open `about:addons` → gear icon → **Install Add-on From File…** → choose
-   `build/youtube-tweaks-firefox-<ver>.xpi`.
+   `build/yt-tuner-firefox-<ver>.xpi`.
 3. If the popup says the extension needs access to youtube.com, click **Allow**.
 
 For quick testing without installing: `about:debugging` → This Firefox →
@@ -97,7 +97,7 @@ Optional: check the Firefox build with Mozilla's linter:
 - **`src/content/dislikes.js`** + **`src/background.js`** fetch
   `returnyoutubedislikeapi.com/votes?videoId=…` (rate limit: 100/min, 10,000/day; results cached
   for 30 min) and add the number to the dislike button. `dislikes.css` widens the button to fit it.
-  If the count is missing, open the console (F12) and filter for `[YouTube Tweaks]`.
+  If the count is missing, open the console (F12) and filter for `[YTtuner]`.
 - **`src/adblock/ad-page.js`** removes `adPlacements` / `adSlots` / `playerAds` from
   player data (initial page data, `JSON.parse`, `fetch`, `XHR`). It also disables YouTube's
   anti-adblock check, skips ads stitched into the stream (SSAP), recovers from the
