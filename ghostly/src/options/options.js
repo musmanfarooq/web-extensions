@@ -122,7 +122,7 @@
   });
 
   $('reset').addEventListener('click', () => {
-    if (!confirm('Reset all NoTrace settings and remove every website rule?')) return;
+    if (!confirm('Reset all Ghostly settings and remove every website rule?')) return;
     settings = NT.normalize();
     save();
     renderGlobal();

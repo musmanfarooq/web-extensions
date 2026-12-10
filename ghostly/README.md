@@ -1,4 +1,4 @@
-# NoTrace
+# Ghostly
 
 Blocks tracking, browser fingerprinting and third-party cookies in **Chrome** (and Chromium browsers) and **Firefox**, with global settings and per-website overrides. Manifest V3, one codebase, no network requests of its own.
 
@@ -57,7 +57,7 @@ tools/               build.mjs, update-lists.mjs, make-icons.mjs, e2e-firefox.mj
 - **Network rules.** The background script turns the settings into `declarativeNetRequest` dynamic rules. Per-site overrides become scoped rules (`initiatorDomains` / `excludedInitiatorDomains`), so no per-request code runs.
 - **Cookies.** Cookie and Set-Cookie headers are stripped by network rules (third-party only, or everything), `document.cookie` and the Cookie Store API are blanked in the page, and the browser's own cookie setting is set to the loosest mode any rule needs. In *Block all* mode, cookies that still appear are deleted.
 - **Fingerprinting.** `fingerprint.js` wraps the relevant browser APIs before page scripts run. It starts protected and relaxes only if the settings say the site opted out.
-- **Firefox permissions.** Firefox treats host access as optional. If the popup shows "NoTrace needs access to all websites", press **Allow**.
+- **Firefox permissions.** Firefox treats host access as optional. If the popup shows "Ghostly needs access to all websites", press **Allow**.
 
 ## Limits
 

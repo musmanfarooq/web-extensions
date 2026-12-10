@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIREFOX = process.argv[2] || process.env.FIREFOX_PATH || ['/usr/bin/firefox', 'C:/Program Files/Mozilla Firefox/firefox.exe', '/Applications/Firefox.app/Contents/MacOS/firefox'].find((p) => fs.existsSync(p));
 const EXT_DIR = path.join(ROOT, 'build', 'unpacked', 'firefox');
-const EXT_ID = '{6580296f-76a2-4908-884e-f75518dcefac}';
+const EXT_ID = 'ghostly@personal';
 const EXT_UUID = '7a1f3c52-9d4e-4b6a-8c2d-0e5f1a3b7c99';
 const PORT_BIDI = 9500 + Math.floor(Math.random() * 400);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -91,7 +91,7 @@ async function main() {
   if (!fs.existsSync(EXT_DIR)) throw new Error('Run "npm run build:firefox" first.');
   const srv = await startServer();
   const ORIGIN = 'http://127.0.0.1:' + srv.address().port;
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'no-trace-ff-'));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ghostly-ff-'));
   fs.writeFileSync(path.join(profile, 'user.js'), [
     `user_pref("extensions.webextensions.uuids", ${JSON.stringify(JSON.stringify({ [EXT_ID]: EXT_UUID }))});`,
     'user_pref("browser.shell.checkDefaultBrowser", false);',
@@ -187,11 +187,11 @@ async function main() {
     await setSettings({ enabled: false, global: { blockTracking: true, blockFingerprinting: true, cookies: 'block-all' }, sites: {} });
     await load();
     check('disabled: no rules', (await ext(`browser.declarativeNetRequest.getDynamicRules().then(r => r.length)`)) === 0);
-    check('disabled: toolbar icon switched to the grey one', (await ext(`browser.action.getTitle({})`)) === 'NoTrace (off)');
+    check('disabled: toolbar icon switched to the grey one', (await ext(`browser.action.getTitle({})`)) === 'Ghostly (off)');
     check('disabled: badge empty', (await badge()) === '', JSON.stringify(await badge()));
     check('disabled: cookie works again', (await evalPage('window.__cookie')).includes('a='));
     await setSettings({ enabled: true, global: { blockTracking: true, blockFingerprinting: true, cookies: 'block-third-party' }, sites: {} });
-    check('re-enabled: icon back to normal', (await ext(`browser.action.getTitle({})`)) === 'NoTrace');
+    check('re-enabled: icon back to normal', (await ext(`browser.action.getTitle({})`)) === 'Ghostly');
   } finally {
     try { bidi.ws.close(); } catch {}
     proc.kill();
