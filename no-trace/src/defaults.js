@@ -115,7 +115,7 @@
 
   const STATUS = {
     on: { title: 'Protection on', sub: 'Trackers, fingerprinting and cookies are being blocked.' },
-    off: { title: 'Protection off', sub: 'Ghostly is switched off. Nothing is being blocked.' }
+    off: { title: 'Protection off', sub: 'NoTrace is switched off. Nothing is being blocked.' }
   };
 
   globalThis.NT = { STATUS, COOKIE_MODES, FEATURES, DEFAULTS, normalize, normalizeHost, matchingSites, effective, siteOf, hostOf };

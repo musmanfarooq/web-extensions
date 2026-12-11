@@ -155,7 +155,7 @@ async function trySet(setting, value) {
   try {
     if (setting) await setting.set({ value });
   } catch (e) {
-    console.warn('Ghostly: could not change a browser privacy setting:', e?.message || e);
+    console.warn('NoTrace: could not change a browser privacy setting:', e?.message || e);
   }
 }
 
@@ -332,7 +332,7 @@ const ICONS = {
 async function syncIcon(settings) {
   const on = settings.enabled;
   await chrome.action.setIcon({ path: on ? ICONS.on : ICONS.off }).catch(() => {});
-  chrome.action.setTitle({ title: on ? 'Ghostly' : 'Ghostly (off)' }).catch(() => {});
+  chrome.action.setTitle({ title: on ? 'NoTrace' : 'NoTrace (off)' }).catch(() => {});
   if (!on) {
     // Hide badges on every tab; they come back from the stored counts when switched on again.
     for (const tab of await chrome.tabs.query({})) chrome.action.setBadgeText({ tabId: tab.id, text: '' }).catch(() => {});
@@ -351,10 +351,10 @@ function syncAll() {
       // The icon comes first and every step runs on its own, so one failing step
       // (for example a rejected network rule) can't leave the icon out of date.
       for (const step of [syncIcon, syncRules, syncPrivacy]) {
-        try { await step(settings); } catch (e) { console.error(`Ghostly ${step.name} failed:`, e); }
+        try { await step(settings); } catch (e) { console.error(`NoTrace ${step.name} failed:`, e); }
       }
     })
-    .catch((e) => console.error('Ghostly sync failed:', e));
+    .catch((e) => console.error('NoTrace sync failed:', e));
   return queue;
 }
 

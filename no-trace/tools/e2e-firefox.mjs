@@ -91,7 +91,7 @@ async function main() {
   if (!fs.existsSync(EXT_DIR)) throw new Error('Run "npm run build:firefox" first.');
   const srv = await startServer();
   const ORIGIN = 'http://127.0.0.1:' + srv.address().port;
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ghostly-ff-'));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'no-trace-ff-'));
   fs.writeFileSync(path.join(profile, 'user.js'), [
     `user_pref("extensions.webextensions.uuids", ${JSON.stringify(JSON.stringify({ [EXT_ID]: EXT_UUID }))});`,
     'user_pref("browser.shell.checkDefaultBrowser", false);',
@@ -187,11 +187,11 @@ async function main() {
     await setSettings({ enabled: false, global: { blockTracking: true, blockFingerprinting: true, cookies: 'block-all' }, sites: {} });
     await load();
     check('disabled: no rules', (await ext(`browser.declarativeNetRequest.getDynamicRules().then(r => r.length)`)) === 0);
-    check('disabled: toolbar icon switched to the grey one', (await ext(`browser.action.getTitle({})`)) === 'Ghostly (off)');
+    check('disabled: toolbar icon switched to the grey one', (await ext(`browser.action.getTitle({})`)) === 'NoTrace (off)');
     check('disabled: badge empty', (await badge()) === '', JSON.stringify(await badge()));
     check('disabled: cookie works again', (await evalPage('window.__cookie')).includes('a='));
     await setSettings({ enabled: true, global: { blockTracking: true, blockFingerprinting: true, cookies: 'block-third-party' }, sites: {} });
-    check('re-enabled: icon back to normal', (await ext(`browser.action.getTitle({})`)) === 'Ghostly');
+    check('re-enabled: icon back to normal', (await ext(`browser.action.getTitle({})`)) === 'NoTrace');
   } finally {
     try { bidi.ws.close(); } catch {}
     proc.kill();

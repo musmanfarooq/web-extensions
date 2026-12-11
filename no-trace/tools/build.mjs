@@ -4,9 +4,9 @@
 // (browser-specific files, which win on conflicts), checks the result, deletes that
 // browser's previous build output, and writes:
 //   build/unpacked/<browser>/                 ready for "Load unpacked" / about:debugging
-//   build/ghostly-<browser>-<ver>.zip  store-ready archive
-//   build/ghostly-chrome-<ver>.crx     signed with tools/keys/chrome-key.pem
-//   build/ghostly-firefox-<ver>.xpi    unsigned (Firefox Developer Edition)
+//   build/no-trace-<browser>-<ver>.zip  store-ready archive
+//   build/no-trace-chrome-<ver>.crx     signed with tools/keys/chrome-key.pem
+//   build/no-trace-firefox-<ver>.xpi    unsigned (Firefox Developer Edition)
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
@@ -96,7 +96,7 @@ function build(target) {
   }));
 
   // Replace the previous build of this browser: delete its old archives (any version).
-  const oldArchive = new RegExp(`^ghostly-${target}-.+\\.(zip|crx|xpi)$`);
+  const oldArchive = new RegExp(`^no-trace-${target}-.+\\.(zip|crx|xpi)$`);
   for (const name of readdirSync(BUILD)) {
     if (oldArchive.test(name)) rmSync(join(BUILD, name), { force: true });
   }
@@ -112,7 +112,7 @@ function build(target) {
 
   // Archives
   const zip = createZip(entries);
-  const baseName = `ghostly-${target}-${VERSION}`;
+  const baseName = `no-trace-${target}-${VERSION}`;
   const written = [`unpacked/${target}/`];
   writeFileSync(join(BUILD, `${baseName}.zip`), zip);
   written.push(`${baseName}.zip`);

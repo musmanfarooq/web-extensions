@@ -7,7 +7,7 @@ A monorepo for my browser extensions. Each extension supports **Chrome** (and ot
 | Extension | What it does | Chrome | Firefox |
 |---|---|:-:|:-:|
 | [**Popup Shield**](popup-shield/) | Popup blocker. Stops popups, pop-unders and surprise new tabs, with a per-site allowlist, blocked-popup history and strict mode. No network requests, no tracking. | ✓ | ✓ |
-| [**Ghostly**](ghostly/) | Blocks trackers, browser fingerprinting and third-party cookies. Global settings plus per-website overrides. | ✓ | ✓ |
+| [**NoTrace**](no-trace/) | Blocks trackers, browser fingerprinting and third-party cookies. Global settings plus per-website overrides. | ✓ | ✓ |
 | [**YTtuner**](yt-tuner/) | Restores dislike counts, sets videos per row and font size, hides Shorts, and blocks ads (Firefox only). | ✓ | ✓ |
 
 See each extension's README for features, install steps and how it works.
@@ -18,7 +18,7 @@ See each extension's README for features, install steps and how it works.
 web-extensions/
 ├── popup-shield/      Popup Shield (src/, manifests/, tools/, tests)
 ├── yt-tuner/          YTtuner (src/, chrome/, firefox/, tools/)
-├── ghostly/           Ghostly (src/, chrome/, firefox/, tools/), same layout as YTtuner
+├── no-trace/          NoTrace (src/, chrome/, firefox/, tools/), same layout as YTtuner
 ├── package.json       root scripts that build everything
 └── .gitignore
 ```
